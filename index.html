@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100b1c">
-<title>AfroWave — Discover your next sound</title>
+<title>AfroWave Global — Discover what's trending worldwide</title>
+<meta name="description" content="Discover trending independent music from around the world with AfroWave Global.">
 <style>
 :root{--bg:#0c0913;--panel:#151020;--panel2:#1c1529;--purple:#a855f7;--purple2:#7c3aed;--text:#f7f2ff;--muted:#a99db8;--line:rgba(255,255,255,.08);--green:#b7f36b}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,rgba(124,58,237,.19),transparent 35%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
@@ -44,7 +45,7 @@ main{min-width:0;padding:25px clamp(18px,4vw,48px) 115px;max-width:1600px;width:
     <div class="top-actions"><span class="free-tag">✦ 100% FREE</span><div class="avatar">A</div></div>
   </div>
   <section class="hero">
-    <div class="hero-content"><div class="eyebrow">YOUR SOUND. YOUR WORLD.</div><h1>Find your next<br><span>favourite sound.</span></h1><p>Explore fresh independent music from every corner. Discover new artists, preview their sound and find tracks you can download for free.</p><div class="hero-actions"><button class="primary" onclick="document.getElementById('trending').scrollIntoView({behavior:'smooth'})">Explore music&nbsp; ↗</button><button class="secondary" onclick="document.getElementById('genres').scrollIntoView({behavior:'smooth'})">Browse genres</button></div></div>
+    <div class="hero-content"><div class="eyebrow">ONE WORLD. EVERY SOUND.</div><h1>Discover what's<br><span>trending worldwide.</span></h1><p>Explore global music trends, discover independent artists across genres, and preview tracks from the Audius catalogue.</p><div class="hero-actions"><button class="primary" onclick="document.getElementById('trending').scrollIntoView({behavior:'smooth'})">Explore music&nbsp; ↗</button><button class="secondary" onclick="document.getElementById('genres').scrollIntoView({behavior:'smooth'})">Browse genres</button></div></div>
   </section>
   <section class="section" id="genres"><div class="section-head"><div><h2>Explore genres</h2><div class="section-sub">Find the sound that moves you</div></div><button class="text-link" id="allGenres">VIEW ALL</button></div>
     <div class="genres">
@@ -54,11 +55,24 @@ main{min-width:0;padding:25px clamp(18px,4vw,48px) 115px;max-width:1600px;width:
       <button class="genre" data-genre="R&B"><span class="emoji">💜</span><strong>R&B</strong><small>Feel the groove</small></button>
       <button class="genre" data-genre="Gospel"><span class="emoji">🙌</span><strong>Gospel</strong><small>Music of faith</small></button>
       <button class="genre" data-genre="Dancehall"><span class="emoji">🔥</span><strong>Dancehall</strong><small>Island energy</small></button>
+      <button class="genre" data-genre="Hip-Hop"><span class="emoji">🎤</span><strong>Hip-Hop</strong><small>Rap & beats</small></button>
+      <button class="genre" data-genre="Electronic"><span class="emoji">⚡</span><strong>Electronic</strong><small>Club sounds</small></button>
+      <button class="genre" data-genre="Reggae"><span class="emoji">🌴</span><strong>Reggae</strong><small>Roots & rhythm</small></button>
+      <button class="genre" data-genre="Rock"><span class="emoji">🎸</span><strong>Rock</strong><small>Guitars & energy</small></button>
+      <button class="genre" data-genre="Latin"><span class="emoji">💃</span><strong>Latin</strong><small>Global rhythms</small></button>
+      <button class="genre" data-genre="K-Pop"><span class="emoji">🌟</span><strong>K-Pop</strong><small>Korean pop</small></button>
     </div>
   </section>
-  <section class="section" id="trending"><div class="section-head"><div><h2>Trending sounds</h2><div class="section-sub">Popular picks from the catalogue</div></div><span class="tag">CATALOGUE PREVIEW</span></div>
+  <section class="section" id="trending"><div class="section-head"><div><h2>Global trending</h2><div class="section-sub">Most popular tracks on Audius, worldwide</div></div><span class="tag" id="catalogueTag">AUDIOUS GLOBAL</span></div>
+    <div class="trend-tools" style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;align-items:center">
+      <label style="font-size:11px;color:var(--muted)" for="trendTime">Trending period</label>
+      <select id="trendTime" style="background:#21192e;color:white;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font:inherit;font-size:11px">
+        <option value="week">This week</option><option value="month">This month</option><option value="year">This year</option><option value="allTime">All time</option>
+      </select>
+      <button class="text-link" id="refreshTrending" type="button">↻ REFRESH</button>
+    </div>
     <div class="track-grid" id="trackGrid"></div><div class="empty" id="empty">No tracks match your search yet. Try another song, artist or genre.</div>
-    <div class="notice"><div class="i">ⓘ</div><div><strong>Open music catalogue connected</strong><p>AfroWave searches Openverse for openly licensed music. Download buttons are shown only for CC0, Public Domain, CC BY and CC BY-SA tracks with a direct audio file. Check each track’s licence and attribution before reuse.</p></div></div>
+    <div class="notice" id="catalogueNotice"><div class="i">ⓘ</div><div><strong>Global discovery powered by Audius</strong><p>These charts show trending tracks available in the Audius catalogue, not every release on every music service. Downloads are available only when the artist has enabled them.</p></div></div>
   </section>
   <section class="section" id="latest"><div class="section-head"><div><h2>Fresh discoveries</h2><div class="section-sub">A space for new independent releases</div></div></div><p style="font-size:12px;color:var(--muted);line-height:1.7">New releases will appear here when the licensed catalogue is connected.</p></section>
 </main>
@@ -68,54 +82,160 @@ main{min-width:0;padding:25px clamp(18px,4vw,48px) 115px;max-width:1600px;width:
   <div class="player-center"><div class="player-controls"><button title="Previous">Ⅱ</button><button class="play" id="playButton" title="Play preview">▶</button><button title="Next">Ⅱ</button></div><div class="progress"><span id="progress"></span></div><div class="player-time"><span id="playerStatus">Ready when you are</span><span>--:--</span></div></div>
   <button class="player-download" id="downloadCurrent">↓ Download</button>
 </div>
-<div class="toast" id="toast" role="status"></div>
 <audio id="audioPlayer" preload="none"></audio>
+<div class="toast" id="toast" role="status"></div>
 <script>
-let tracks=[], selectedGenre="All", currentTrack=null, saved=new Set(), savedOnly=false;
-const grid=document.getElementById("trackGrid"), search=document.getElementById("search"), toast=document.getElementById("toast");
+const grid=document.getElementById("trackGrid");
+const search=document.getElementById("search");
+const toast=document.getElementById("toast");
 const audio=document.getElementById("audioPlayer");
-function notify(message){toast.textContent=message;toast.style.display="block";clearTimeout(notify.timer);notify.timer=setTimeout(()=>toast.style.display="none",3600)}
-function esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function formatTime(seconds){if(!Number.isFinite(seconds)||seconds<=0)return '--:--';return `${Math.floor(seconds/60)}:${String(Math.floor(seconds%60)).padStart(2,'0')}`;}
-function filteredTracks(){const term=search.value.trim().toLowerCase();return tracks.filter(t=>(!term||[t.title,t.artist,t.genre].join(' ').toLowerCase().includes(term))&&(!savedOnly||saved.has(t.id)));}
+const playButton=document.getElementById("playButton");
+let tracks=[];
+let selectedGenre="All";
+let currentTrack=null;
+let saved=new Set();
+let savedOnly=false;
+let searchTimer=null;
+
+function notify(message){
+  toast.textContent=message;
+  toast.style.display="block";
+  clearTimeout(notify.timer);
+  notify.timer=setTimeout(()=>toast.style.display="none",3200);
+}
+function escapeHtml(value){
+  return String(value??'').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function durationLabel(seconds){
+  const n=Math.max(0,Number(seconds)||0);
+  return `${Math.floor(n/60)}:${String(Math.floor(n%60)).padStart(2,'0')}`;
+}
 function render(){
- const list=filteredTracks(); grid.innerHTML='';
- list.forEach(t=>{
-  const card=document.createElement('article');card.className='track-card';
-  const cover=t.image?`<img src="${esc(t.image)}" alt="${esc(t.title)} cover" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">`:'';
-  const lic=t.licenseUrl?`<a href="${esc(t.licenseUrl)}" target="_blank" rel="noopener noreferrer" style="color:#c084fc;font-size:9px;text-decoration:none">${esc(t.license.toUpperCase())} · View licence ↗</a>`:'<span style="font-size:9px;color:#a99db8">Licence details unavailable</span>';
-  const attribution=t.attribution?`<details style="margin-top:5px;color:#9f91ac;font-size:9px"><summary style="cursor:pointer">Attribution</summary><p>${esc(t.attribution)}</p></details>`:'';
-  card.innerHTML=`<div class="cover">${cover}<span class="cover-symbol" style="z-index:1;${t.image?'display:none':''}">♫</span><span class="tag" style="position:absolute;left:9px;top:9px;z-index:2">${esc(t.genre||'Music')}</span></div><div class="track-meta"><div style="min-width:0"><strong title="${esc(t.title)}">${esc(t.title)}</strong><small>${esc(t.artist)}</small></div><button aria-label="Save ${esc(t.title)}" data-save="${esc(t.id)}" style="background:none;border:0;color:${saved.has(t.id)?'#d8b4fe':'#a99db8'};font-size:19px">${saved.has(t.id)?'♥':'♡'}</button></div><div style="margin-top:6px">${lic}</div>${attribution}<div class="track-actions"><button data-preview="${esc(t.id)}">▶ Preview</button>${t.downloadAllowed?`<a class="download" href="/api/download/${encodeURIComponent(t.id)}" style="flex:1;text-align:center;text-decoration:none;border-radius:9px;padding:8px 5px;font-size:10px;font-weight:800;background:#7c3aed;color:white">↓ Download</a>`:`<button class="download" disabled title="Artist has not enabled downloads">Not downloadable</button>`}</div>`;
-  grid.appendChild(card);
- });
- document.getElementById('empty').style.display=list.length?'none':'block';
+  const term=search.value.trim().toLowerCase();
+  const filtered=tracks.filter(t=>(selectedGenre==="All"||String(t.genre).toLowerCase()===selectedGenre.toLowerCase())&&(!term||[t.title,t.artist,t.genre].join(" ").toLowerCase().includes(term))&&(!savedOnly||saved.has(t.id)));
+  grid.innerHTML="";
+  filtered.forEach(t=>{
+    const card=document.createElement("article");
+    card.className="track-card";
+    const cover=t.image
+      ? `<div class="cover" style="background-image:url('${escapeHtml(t.image)}');background-size:cover;background-position:center"><span class="tag" style="position:absolute;left:9px;top:9px">${escapeHtml(t.genre)}</span></div>`
+      : `<div class="cover"><span class="cover-symbol">♫</span><span class="tag" style="position:absolute;left:9px;top:9px">${escapeHtml(t.genre)}</span></div>`;
+    card.innerHTML=`${cover}<div class="track-meta"><div style="min-width:0"><strong title="${escapeHtml(t.title)}">${escapeHtml(t.title)}</strong><small>${escapeHtml(t.artist)} · ${durationLabel(t.duration)}</small></div><button aria-label="Save ${escapeHtml(t.title)}" data-save="${escapeHtml(t.id)}" style="background:none;border:0;color:${saved.has(t.id)?'#d8b4fe':'#a99db8'};font-size:19px">♡</button></div><div class="track-actions"><button data-preview="${escapeHtml(t.id)}">▶ Preview</button><button class="download" data-download="${escapeHtml(t.id)}" ${t.downloadAllowed?'':'disabled'}>${t.downloadAllowed?'↓ Download':'Not downloadable'}</button></div>`;
+    grid.appendChild(card);
+  });
+  document.getElementById("empty").style.display=filtered.length?"none":"block";
 }
-async function loadTracks(){
- grid.innerHTML='<div style="grid-column:1/-1;color:#bcaecc;padding:25px;text-align:center">Loading music catalogue…</div>';
- const params=new URLSearchParams(); if(search.value.trim())params.set('q',search.value.trim()); else if(selectedGenre!=='All')params.set('genre',selectedGenre);
- try{
-  const response=await fetch('/api/tracks?'+params.toString()); const data=await response.json();
-  if(!response.ok)throw new Error(data.error||'Could not load catalogue');
-  tracks=(data.tracks||[]).map(t=>({...t,genre:selectedGenre==='All'?(t.genre||'Independent'):selectedGenre}));
-  render();
- }catch(error){grid.innerHTML='';document.getElementById('empty').style.display='block';document.getElementById('empty').textContent=error.message;}
+async function loadTrending({genre="",time=document.getElementById("trendTime").value}={}){
+  const params=new URLSearchParams({time});
+  if(genre) params.set("genre",genre);
+  grid.innerHTML='<div style="color:var(--muted);padding:18px">Loading global trending tracks…</div>';
+  document.getElementById("empty").style.display="none";
+  try{
+    const response=await fetch(`/api/trending?${params.toString()}`);
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.error||"Trending music could not load");
+    tracks=Array.isArray(data.tracks)?data.tracks:[];
+    document.getElementById("catalogueTag").textContent="AUDIOUS · "+({week:"THIS WEEK",month:"THIS MONTH",year:"THIS YEAR",allTime:"ALL TIME"}[time]||"GLOBAL TRENDING");
+    render();
+    if(!tracks.length) notify("No trending tracks found for this selection yet.");
+  }catch(error){tracks=[];render();notify(error.message||"Could not load global trending tracks.");}
 }
-function setGenre(g){selectedGenre=g;savedOnly=false;document.querySelectorAll('.genre').forEach(b=>b.classList.toggle('selected',b.dataset.genre===g));loadTracks();document.getElementById('trending').scrollIntoView({behavior:'smooth',block:'start'});}
-document.querySelectorAll('.genre').forEach(b=>b.addEventListener('click',()=>setGenre(b.dataset.genre)));
-document.getElementById('allGenres').addEventListener('click',()=>{selectedGenre='All';savedOnly=false;document.querySelectorAll('.genre').forEach(b=>b.classList.remove('selected'));loadTracks()});
-let searchTimer;search.addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(loadTracks,350)});
-document.querySelectorAll('[data-scroll]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-scroll]').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.scroll).scrollIntoView({behavior:'smooth'})}));
-document.getElementById('savedNav').addEventListener('click',()=>{savedOnly=true;render();document.getElementById('trending').scrollIntoView({behavior:'smooth'})});
-grid.addEventListener('click',async e=>{
- const preview=e.target.closest('[data-preview]'), save=e.target.closest('[data-save]');
- if(preview){const t=tracks.find(x=>x.id===preview.dataset.preview);if(!t||!t.previewUrl)return notify('Audio is not available for this track.');currentTrack=t;audio.src=t.previewUrl;audio.play().then(()=>{document.getElementById('playingTitle').textContent=t.title;document.getElementById('playingArtist').textContent=t.artist;document.getElementById('playerStatus').textContent='Playing track';document.getElementById('playButton').textContent='Ⅱ';}).catch(()=>notify('This preview could not be played.'));}
- if(save){const id=save.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);render();notify(saved.has(id)?'Saved to your tracks':'Removed from saved tracks');}
+
+async function loadTracks({q="",genre=""}={}){
+  const params=new URLSearchParams();
+  if(q) params.set('q',q);
+  if(genre && genre!=="All") params.set('genre',genre);
+  grid.innerHTML='<div style="color:var(--muted);padding:18px">Loading music from Audius…</div>';
+  document.getElementById("empty").style.display="none";
+  try{
+    const response=await fetch(`/api/tracks?${params.toString()}`);
+    const data=await response.json();
+    if(!response.ok) throw new Error(data.error||'Music search failed');
+    tracks=Array.isArray(data.tracks)?data.tracks:[];
+    document.getElementById('catalogueTag').textContent='AUDIOUS MUSIC';
+    render();
+    if(!tracks.length) notify('No tracks found. Try another artist, title or genre.');
+  }catch(error){
+    tracks=[];
+    render();
+    notify(error.message||'Could not load music. Please try again.');
+  }
+}
+function setGenre(g){
+  selectedGenre=g;
+  savedOnly=false;
+  document.querySelectorAll(".genre").forEach(b=>b.classList.toggle("selected",b.dataset.genre===g));
+  loadTrending({genre:g});
+  document.getElementById("trending").scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.querySelectorAll(".genre").forEach(b=>b.addEventListener("click",()=>setGenre(b.dataset.genre)));
+document.getElementById("allGenres").addEventListener("click",()=>{
+  selectedGenre="All";savedOnly=false;
+  document.querySelectorAll(".genre").forEach(b=>b.classList.remove("selected"));
+  loadTrending();
 });
-document.getElementById('playButton').addEventListener('click',()=>{if(!audio.src)return notify('Choose a track to preview first.');if(audio.paused)audio.play().then(()=>document.getElementById('playButton').textContent='Ⅱ').catch(()=>notify('Playback unavailable.'));else{audio.pause();document.getElementById('playButton').textContent='▶';}});
-audio.addEventListener('timeupdate',()=>{const pct=audio.duration?audio.currentTime/audio.duration*100:0;document.getElementById('progress').style.width=pct+'%';document.getElementById('playerStatus').textContent=formatTime(audio.currentTime);document.querySelector('.player-time span:last-child').textContent=formatTime(audio.duration);});
-audio.addEventListener('ended',()=>document.getElementById('playButton').textContent='▶');
-document.getElementById('downloadCurrent').addEventListener('click',()=>{if(currentTrack?.downloadAllowed){location.href='/api/download/'+encodeURIComponent(currentTrack.id);}else notify('Choose a track with a supported open licence.');});
-loadTracks();
+search.addEventListener("input",()=>{
+  clearTimeout(searchTimer);
+  searchTimer=setTimeout(()=>{ if(search.value.trim()) loadTracks({q:search.value.trim(),genre:selectedGenre}); else loadTrending({genre:selectedGenre==="All"?"":selectedGenre}); },350);
+});
+document.querySelectorAll("[data-scroll]").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("[data-scroll]").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  document.getElementById(b.dataset.scroll).scrollIntoView({behavior:"smooth"});
+}));
+document.getElementById("savedNav").addEventListener("click",()=>{
+  savedOnly=true;selectedGenre="All";render();
+  document.getElementById("trending").scrollIntoView({behavior:"smooth"});
+});
+grid.addEventListener("click",async e=>{
+  const preview=e.target.closest("[data-preview]");
+  const download=e.target.closest("[data-download]");
+  const save=e.target.closest("[data-save]");
+  if(preview){
+    const t=tracks.find(x=>String(x.id)===preview.dataset.preview);
+    if(!t)return;
+    currentTrack=t;
+    document.getElementById("playingTitle").textContent=t.title;
+    document.getElementById("playingArtist").textContent=t.artist;
+    audio.src=t.previewUrl;
+    try{await audio.play();playButton.textContent='Ⅱ';document.getElementById('playerStatus').textContent='Playing';}
+    catch(_){notify('This track could not be played right now. Try another track.');}
+  }
+  if(download){
+    const t=tracks.find(x=>String(x.id)===download.dataset.download);
+    if(!t)return;
+    if(!t.downloadAllowed){notify('The artist has not enabled downloads for this track.');return;}
+    const link=document.createElement('a');
+    link.href=`/api/download/${encodeURIComponent(t.id)}`;
+    link.download='';document.body.appendChild(link);link.click();link.remove();
+  }
+  if(save){
+    const id=save.dataset.save;
+    saved.has(id)?saved.delete(id):saved.add(id);
+    render();notify(saved.has(id)?'Saved to your tracks':'Removed from saved tracks');
+  }
+});
+playButton.addEventListener('click',async()=>{
+  if(!currentTrack){notify('Choose a track first.');return;}
+  if(audio.paused){try{await audio.play();}catch(_){notify('Playback is unavailable for this track.');}}
+  else audio.pause();
+});
+audio.addEventListener('play',()=>{playButton.textContent='Ⅱ';document.getElementById('playerStatus').textContent='Playing';});
+audio.addEventListener('pause',()=>{playButton.textContent='▶';if(!audio.ended)document.getElementById('playerStatus').textContent='Paused';});
+audio.addEventListener('ended',()=>{playButton.textContent='▶';document.getElementById('playerStatus').textContent='Finished';});
+audio.addEventListener('timeupdate',()=>{
+  const pct=audio.duration?audio.currentTime/audio.duration*100:0;
+  document.getElementById('progress').style.width=`${pct}%`;
+  document.querySelector('.player-time span:last-child').textContent=audio.duration?durationLabel(audio.currentTime)+' / '+durationLabel(audio.duration):'--:--';
+});
+document.getElementById("downloadCurrent").addEventListener("click",()=>{
+  if(!currentTrack){notify('Choose a track first.');return;}
+  if(!currentTrack.downloadAllowed){notify('The artist has not enabled downloads for this track.');return;}
+  window.location.href=`/api/download/${encodeURIComponent(currentTrack.id)}`;
+});
+document.getElementById("trendTime").addEventListener("change",()=>loadTrending({genre:selectedGenre==="All"?"":selectedGenre}));
+document.getElementById("refreshTrending").addEventListener("click",()=>loadTrending({genre:selectedGenre==="All"?"":selectedGenre}));
+loadTrending();
 </script>
 </body>
 </html>
